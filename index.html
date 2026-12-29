@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Study<span>Flow.</span></h2>
+
+    <nav>
+        <a href="#dashboard">🏠 Dashboard</a>
+        <a href="#subjects">📚 Subjects</a>
+        <a href="#tasks">✅ My Tasks</a>
+        <a href="#timer">⏱ Study Timer</a>
+        <a href="#progress">📊 Progress</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p>Stay Focused 🚀</p>
+        <small>Small steps every day!</small>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <h1>Welcome Back, Student! 👋</h1>
+            <p>Make today count. Keep learning!</p>
+        </div>
+        <div class="date" id="today"></div>
+    </header>
+
+    <section id="dashboard">
+        <h2>Dashboard Overview</h2>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Subjects</p>
+                <h2 id="subjectCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Tasks</p>
+                <h2 id="completedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Tasks</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Study Hours</p>
+                <h2 id="studyHours">0.0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section id="subjects">
+        <h2>My Subjects 📚</h2>
+
+        <div class="add-box">
+            <input type="text" id="subjectInput"
+                   placeholder="Enter subject name">
+            <button onclick="addSubject()">Add Subject</button>
+        </div>
+
+        <div id="subjectList" class="subject-list"></div>
+    </section>
+
+    <section id="tasks">
+        <h2>My Study Tasks ✅</h2>
+
+        <div class="add-box">
+            <input type="text" id="taskInput"
+                   placeholder="Enter your study task">
+
+            <select id="taskSubject">
+                <option value="">Select Subject</option>
+            </select>
+
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <div id="taskList"></div>
+    </section>
+
+    <section id="timer">
+        <h2>Study Timer ⏱</h2>
+
+        <div class="timer-box">
+            <p>Focus on your learning!</p>
+
+            <div id="timerDisplay">25:00</div>
+
+            <div class="timer-buttons">
+                <button onclick="startTimer()">Start</button>
+                <button onclick="pauseTimer()">Pause</button>
+                <button onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="progress">
+        <h2>Study Progress 📊</h2>
+
+        <div class="progress-box">
+            <p>Task Completion</p>
+            <div class="progress-bg">
+                <div id="progressBar"></div>
+            </div>
+            <h3 id="progressText">0% Completed</h3>
+        </div>
+
+        <div class="goal-box">
+            <h3>Daily Study Goal</h3>
+            <p>Set your daily target in hours</p>
+            <input type="number" id="goalInput"
+                   min="1" max="24" value="4">
+            <button onclick="saveGoal()">Set Goal</button>
+            <p id="goalStatus">Your goal: 4 hours</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 StudyFlow | Keep Learning, Keep Growing 💜</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
